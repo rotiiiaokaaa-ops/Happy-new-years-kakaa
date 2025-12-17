@@ -136,27 +136,31 @@
             100% { transform: scale(1); }
         }
 
-        .form-container {
+        .form-container, .gallery-container, #admin-panel {
             margin-top: 50px;
             padding: 20px;
             background: rgba(255, 255, 255, 0.8);
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-container {
             opacity: 0;
             animation: fadeIn 2s ease-in-out forwards;
             animation-delay: 30s;
         }
 
-        .form-container input, .form-container textarea {
+        .form-container input, .form-container textarea, #admin-panel textarea, #admin-panel input {
             width: 100%;
             padding: 10px;
             margin: 10px 0;
             border: 1px solid #ccc;
             border-radius: 5px;
             font-size: 1em;
+            box-sizing: border-box;
         }
 
-        .form-container button {
+        .form-container button, #admin-panel button {
             background: #ff6b6b;
             color: white;
             padding: 10px 20px;
@@ -167,8 +171,43 @@
             transition: background 0.3s;
         }
 
-        .form-container button:hover {
+        .form-container button:hover, #admin-panel button:hover {
             background: #ff5252;
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .photo-gallery .photo-item {
+            position: relative;
+        }
+
+        .photo-gallery img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: none; /* Sembunyikan by default, hanya tampil di mode admin */
         }
     </style>
 </head>
@@ -182,7 +221,7 @@
 
     <div class="animation-container" id="animation">
         <div class="container">
-            <div class="firework">🎆 Happy New Year Kaka! 🎉</div>
+            <div class="firework" id="content-title">🎆 Happy New Year Kaka! 🎉</div>
             
             <div class="sticker" style="top: 10%; left: 10%;">😘</div>
             <div class="sticker" style="top: 20%; right: 15%;">💖</div>
@@ -193,19 +232,43 @@
             <div class="sticker" style="bottom: 10%; left: 30%;">❤️</div>
             <div class="sticker" style="top: 30%; right: 30%;">🌈</div>
 
-            <div class="text-line" style="animation-delay: 1s;">HAIIII KAKAAAAAAA, SELAMATTT TAHUNNN BARUUU YAAA, DEDEE BERHARAPPP TAHUNNN INIII KITAAA BISAA LEBIHH BAHAGIA LAGIII,</div>
-            <div class="text-line" style="animation-delay: 3s;">DEDEE NDAAA NYANGKAAA KITAAA SUDAHHH PACARANNN SEELAMAAAA 2 TAHUNNN LEBIHH, DANNN DEDEE CINTAAA BANGETT SAMA KAKAAA,</div>
-            <div class="text-line" style="animation-delay: 5s;">SEMOGAAA DI TAHUNNN BARUU INIII, KITAAA BISAA BERSAMAAA SELALUUU, TANPAAA PUTUSSS NYAMBUNGGG LAGIII,</div>
-            <div class="text-line" style="animation-delay: 7s;">DEDEE AKANNN BERUSAHAAA JADII LEBIHH BAIKK, LEBIHH MENGERTIII, DANNN LEBIHH SAYANGGG KE KAKAAA,</div>
-            <div class="text-line" style="animation-delay: 9s;">YAAAA KAKAAA, DEDEE MAUUU KITAAA BERDUAAA BERSAMAAA, HIDUPPP BER3, DANNN PUNYAAA KELUARGAAA KECILLL NANTIII,</div>
-            <div class="text-line" style="animation-delay: 11s;">DEDEE SELALUUU DO'AINNN KAKAAA SUPAYAAA SUKSESSS, BELAJARRR NYAAA SEMANGATTT, DANNN KALOO ADAAA MASALAHH, CERITAA KE DEDEE,</div>
-            <div class="text-line" style="animation-delay: 13s;">KARENA KAKAAA ITU PENTINGGG BANGETT BAGII DEDEE, DEDEE SAYANGGG BANGETT SAMA KAKAAA,</div>
-            <div class="text-line" style="animation-delay: 15s;">MAAPPP YAAA KALOO DEDEE POSESSIFF ATAUUU CENGENGG, MAAPP DEDEE GAMPANGGG SAKITT HATIII KALOO KAKAAA CUEK DAN BENTAK DEDE,</div>
-            <div class="text-line" style="animation-delay: 17s;">SEMOGAAA TAHUNNN INIII KITAAA BISAA JADII PASANGANN YANGGG LEBIHH DEWASAA, LEBIHH MENGERTIII SATUU SAMAAA LAINN,</div>
-            <div class="text-line" style="animation-delay: 19s;">DEDEE BERHARAPPP BESARRR KE KAKAAA, SUPAYAAA KITAAA SELALUUU BERSAMAAA SAMPAIII MAUTT MEMISAHKANNN,</div>
-            <div class="text-line" style="animation-delay: 21s;">YAAAA KAKAAA, DEDEE CINTAAA BANGETT SAMA KAKAAA, DANNN DEDEE AKANNN SELALUUU ADA BAGII KAKAAA,</div>
-            <div class="text-line" style="animation-delay: 23s;">SELAMATTT TAHUNNN BARUUU LAGIII KAKAA, SEMOGAAA SEMUAAA HARAPANNN KITAAA TERWUJUDDD, HEHEE,</div>
-            <div class="text-line" style="animation-delay: 25s;">DEDEE SELALUUU CINTAAA SAMA KAKAAA <span class="heart">💞</span></div>
+            <div id="text-content">
+                <div class="text-line" style="animation-delay: 1s;">HAIIII KAKAAAAAAA, SELAMATTT TAHUNNN BARUUU YAAA, DEDEE BERHARAPPP TAHUNNN INIII KITAAA BISAA LEBIHH BAHAGIA LAGIII,</div>
+                <div class="text-line" style="animation-delay: 3s;">DEDEE NDAAA NYANGKAAA KITAAA SUDAHHH PACARANNN SEELAMAAAA 2 TAHUNNN LEBIHH, DANNN DEDEE CINTAAA BANGETT SAMA KAKAAA,</div>
+                <div class="text-line" style="animation-delay: 5s;">SEMOGAAA DI TAHUNNN BARUU INIII, KITAAA BISAA BERSAMAAA SELALUUU, TANPAAA PUTUSSS NYAMBUNGGG LAGIII,</div>
+                <div class="text-line" style="animation-delay: 7s;">DEDEE AKANNN BERUSAHAAA JADII LEBIHH BAIKK, LEBIHH MENGERTIII, DANNN LEBIHH SAYANGGG KE KAKAAA,</div>
+                <div class="text-line" style="animation-delay: 9s;">YAAAA KAKAAA, DEDEE MAUUU KITAAA BERDUAAA BERSAMAAA, HIDUPPP BER3, DANNN PUNYAAA KELUARGAAA KECILLL NANTIII,</div>
+                <div class="text-line" style="animation-delay: 11s;">DEDEE SELALUUU DO'AINNN KAKAAA SUPAYAAA SUKSESSS, BELAJARRR NYAAA SEMANGATTT, DANNN KALOO ADAAA MASALAHH, CERITAA KE DEDEE,</div>
+                <div class="text-line" style="animation-delay: 13s;">KARENA KAKAAA ITU PENTINGGG BANGETT BAGII DEDEE, DEDEE SAYANGGG BANGETT SAMA KAKAAA,</div>
+                <div class="text-line" style="animation-delay: 15s;">MAAPPP YAAA KALOO DEDEE POSESSIFF ATAUUU CENGENGG, MAAPP DEDEE GAMPANGGG SAKITT HATIII KALOO KAKAAA CUEK DAN BENTAK DEDE,</div>
+                <div class="text-line" style="animation-delay: 17s;">SEMOGAAA TAHUNNN INIII KITAAA BISAA JADII PASANGANN YANGGG LEBIHH DEWASAA, LEBIHH MENGERTIII SATUU SAMAAA LAINN,</div>
+                <div class="text-line" style="animation-delay: 19s;">DEDEE BERHARAPPP BESARRR KE KAKAAA, SUPAYAAA KITAAA SELALUUU BERSAMAAA SAMPAIII MAUTT MEMISAHKANNN,</div>
+                <div class="text-line" style="animation-delay: 21s;">YAAAA KAKAAA, DEDEE CINTAAA BANGETT SAMA KAKAAA, DANNN DEDEE AKANNN SELALUUU ADA BAGII KAKAAA,</div>
+                <div class="text-line" style="animation-delay: 23s;">SELAMATTT TAHUNNN BARUUU LAGIII KAKAA, SEMOGAAA SEMUAAA HARAPANNN KITAAA TERWUJUDDD, HEHEE,</div>
+                <div class="text-line" style="animation-delay: 25s;">DEDEE SELALUUU CINTAAA SAMA KAKAAA <span class="heart">💞</span></div>
+            </div>
+
+            <!-- Panel Admin (tersembunyi secara default) -->
+            <div id="admin-panel" style="display: none;">
+                <h2>Admin Panel</h2>
+                <h4>Edit Judul</h4>
+                <input type="text" id="edit-title">
+                <h4>Edit Semua Teks (pisahkan dengan baris baru)</h4>
+                <textarea id="edit-texts" rows="15"></textarea>
+                <button onclick="saveChanges()">Simpan Perubahan Teks</button>
+                <hr>
+                <h4>Upload Foto Baru</h4>
+                <input type="file" id="photo-upload" accept="image/*" onchange="previewPhoto(event)">
+                <button onclick="addPhoto()">Tambah Foto ke Galeri</button>
+                <img id="image-preview" src="" alt="Preview" style="max-width: 100px; margin-top: 10px; display: none;">
+            </div>
+
+            <div class="gallery-container">
+                <h2>Galeri Foto 📸</h2>
+                <div class="photo-gallery" id="photo-gallery">
+                    <!-- Foto dari localStorage akan dimuat di sini -->
+                </div>
+            </div>
 
             <div class="form-container">
                 <h2>Balas long text Dedee! 💌</h2>
@@ -222,17 +285,159 @@
     </div>
 
     <script>
+        // Variabel global untuk mode admin dan preview foto
+        let isAdmin = false;
+        let photoPreviewData = null;
+
+        // Muat semua data dari localStorage saat halaman pertama kali dibuka
+        document.addEventListener('DOMContentLoaded', () => {
+            loadContent();
+            loadPhotos();
+        });
+
         function login() {
             const email = document.getElementById('email').value.toLowerCase();
             const password = document.getElementById('password').value;
-            if (email.includes('@gmail.com') && password.trim() !== '') {
+
+            // Cek khusus untuk admin
+            if (email === 'rahman@gmail.com' && password.trim() !== '') {
+                isAdmin = true;
+                alert('Login sebagai Admin berhasil!');
+                document.getElementById('admin-panel').style.display = 'block';
+                enableAdminFeatures();
                 document.getElementById('login').style.display = 'none';
                 document.getElementById('animation').style.display = 'block';
-                document.body.style.overflow = 'auto'; 
-            } else {
+                document.body.style.overflow = 'auto';
+            }
+            // Cek untuk pengguna biasa
+            else if (email.includes('@gmail.com') && password.trim() !== '') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('animation').style.display = 'block';
+                document.body.style.overflow = 'auto';
+            } 
+            // Jika input tidak valid
+            else {
                 alert('Email harus berakhir dengan @gmail.com dan kata sandi tidak boleh kosong!');
             }
         }
+
+        function enableAdminFeatures() {
+            // Tampilkan tombol hapus di galeri
+            document.querySelectorAll('.delete-btn').forEach(btn => btn.style.display = 'block');
+            
+            // Isi form admin dengan konten saat ini
+            document.getElementById('edit-title').value = document.getElementById('content-title').innerText;
+            
+            const textLines = Array.from(document.querySelectorAll('#text-content .text-line')).map(div => div.innerHTML.trim());
+            document.getElementById('edit-texts').value = textLines.join('\n');
+        }
+        
+        // ---- FUNGSI UNTUK MENGELOLA KONTEN TEKS ----
+
+        function saveChanges() {
+            const newTitle = document.getElementById('edit-title').value;
+            const newTexts = document.getElementById('edit-texts').value.split('\n');
+            
+            // Simpan ke localStorage
+            localStorage.setItem('contentTitle', newTitle);
+            localStorage.setItem('contentTexts', JSON.stringify(newTexts));
+            
+            alert('Perubahan teks berhasil disimpan!');
+            
+            // Perbarui tampilan secara langsung
+            loadContent();
+        }
+
+        function loadContent() {
+            const savedTitle = localStorage.getItem('contentTitle');
+            const savedTexts = JSON.parse(localStorage.getItem('contentTexts'));
+
+            if (savedTitle) {
+                document.getElementById('content-title').innerText = savedTitle;
+            }
+
+            if (savedTexts && savedTexts.length > 0) {
+                const textContainer = document.getElementById('text-content');
+                textContainer.innerHTML = ''; // Kosongkan dulu
+                let delay = 1;
+                savedTexts.forEach(text => {
+                    const textDiv = document.createElement('div');
+                    textDiv.className = 'text-line';
+                    textDiv.style.animationDelay = `${delay}s`;
+                    textDiv.innerHTML = text;
+                    textContainer.appendChild(textDiv);
+                    delay += 2;
+                });
+            }
+        }
+
+        // ---- FUNGSI UNTUK MENGELOLA GALERI FOTO ----
+
+        function previewPhoto(event) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                const preview = document.getElementById('image-preview');
+                photoPreviewData = reader.result; // Simpan data base64
+                preview.src = photoPreviewData;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+        
+        function addPhoto() {
+            if (photoPreviewData) {
+                const photos = JSON.parse(localStorage.getItem('galleryPhotos')) || [];
+                photos.push(photoPreviewData);
+                localStorage.setItem('galleryPhotos', JSON.stringify(photos));
+                
+                // Reset preview dan muat ulang galeri
+                document.getElementById('image-preview').style.display = 'none';
+                document.getElementById('photo-upload').value = '';
+                photoPreviewData = null;
+                loadPhotos();
+            } else {
+                alert('Pilih foto terlebih dahulu!');
+            }
+        }
+
+        function loadPhotos() {
+            const gallery = document.getElementById('photo-gallery');
+            const photos = JSON.parse(localStorage.getItem('galleryPhotos')) || [];
+            gallery.innerHTML = ''; // Kosongkan galeri
+
+            photos.forEach((photoData, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'photo-item';
+
+                const img = document.createElement('img');
+                img.src = photoData;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerText = 'X';
+                deleteBtn.onclick = () => deletePhoto(index);
+                
+                // Jika mode admin, tampilkan tombol hapus
+                if (isAdmin) {
+                    deleteBtn.style.display = 'block';
+                }
+
+                itemDiv.appendChild(img);
+                itemDiv.appendChild(deleteBtn);
+                gallery.appendChild(itemDiv);
+            });
+        }
+        
+        function deletePhoto(index) {
+            if (!confirm('Yakin mau hapus foto ini?')) return;
+
+            const photos = JSON.parse(localStorage.getItem('galleryPhotos')) || [];
+            photos.splice(index, 1); // Hapus foto dari array
+            localStorage.setItem('galleryPhotos', JSON.stringify(photos));
+            loadPhotos(); // Muat ulang galeri
+        }
+
+        // ---- FUNGSI WHATSAPP ----
 
         function kirimPesan() {
             const nama = document.getElementById('nama').value;
